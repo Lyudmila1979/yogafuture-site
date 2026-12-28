@@ -1,0 +1,15 @@
+# 1. Игнорируем абсолютно все файлы и папки по умолчанию
+*
+
+# 2. Разрешаем сам файл .gitignore и README.md
+!.gitignore
+!README.md
+
+# 3. Разрешаем только публичные файлы для фронтенда и интеграции с API
+!index.html
+!nutrition.html
+!tracker.html
+!style.css
+!header.js
+!footer.js
+!tracker.js
