@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дневник питания и личная практика — YogaFuture</title>
+    <meta name="description" content="Персональный трекер калорий, подбор йога-рациона и безопасного комплекса асан на основе ваших целей и особенностей.">
+    <meta name="robots" content="noindex, nofollow">
+
+    <link rel="icon" href="/favicon.png" type="image/png">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/style.css?v=1.0.4">
+    <link rel="stylesheet" href="/tracker.css?v=1.0.0">
+</head>
+<body>
+
+    <header id="global-header"></header>
+    <script src="header.js"></script>
+
+    <main class="magazine-layout tracker-container">
+        <section class="magazine-intro">
+            <h1 class="magazine-title">Трекер баланса</h1>
+            <p class="magazine-subtitle">персональный рацион & практика асан</p>
+            <p class="magazine-lead">Учитывайте калорийность дня, отслеживайте динамику веса и получайте рекомендации блюд из йога-меню и безопасных асан под ваши цели.</p>
+        </section>
+
+        <!-- БЛОК 1: АВТОРИЗАЦИЯ / РЕГИСТРАЦИЯ (виден, если пользователь не вошел) -->
+        <section id="auth-section" class="tracker-card auth-box">
+            <div class="auth-tabs">
+                <button type="button" class="tab-btn active" data-tab="login">Вход в дневник</button>
+                <button type="button" class="tab-btn" data-tab="register">Регистрация</button>
+            </div>
+
+            <form id="auth-form" class="tracker-form">
+                <div class="form-group" id="name-group" style="display: none;">
+                    <label for="auth-name">Ваше имя</label>
+                    <input type="text" id="auth-name" placeholder="Например, Анна">
+                </div>
+                <div class="form-group">
+                    <label for="auth-email">Email</label>
+                    <input type="email" id="auth-email" required placeholder="anna@yogafuture.ru">
+                </div>
+                <div class="form-group">
+                    <label for="auth-password">Пароль</label>
+                    <input type="password" id="auth-password" required placeholder="Минимум 6 символов">
+                </div>
+                <button type="submit" class="book-btn btn-pro" id="auth-submit-btn">Войти</button>
+                <p id="auth-message" class="status-msg"></p>
+            </form>
+        </section>
+
+        <!-- БЛОК 2: ЛИЧНЫЙ КАБИНЕТ (виден после входа) -->
+        <div id="dashboard-section" style="display: none;">
+            <div class="dashboard-topbar">
+                <span id="welcome-user" class="user-greeting">Добро пожаловать!</span>
+                <button type="button" id="logout-btn" class="btn-outline">Выйти</button>
+            </div>
+
+            <!-- СВОДКА ДНЯ -->
+            <section class="tracker-summary-grid">
+                <div class="summary-tile">
+                    <span class="tile-label">Дневная норма</span>
+                    <strong class="tile-value" id="stat-target">— ккал</strong>
+                </div>
+                <div class="summary-tile">
+                    <span class="tile-label">Съедено сегодня</span>
+                    <strong class="tile-value" id="stat-consumed">0 ккал</strong>
+                </div>
+                <div class="summary-tile highlight-tile">
+                    <span class="tile-label">Остаток на день</span>
+                    <strong class="tile-value" id="stat-remaining">— ккал</strong>
+                </div>
+            </section>
+
+            <div class="tracker-main-grid">
+                <!-- ЛЕВАЯ КОЛОНКА: АНКЕТА И ЗАПИСЬ ЗА ДЕНЬ -->
+                <div class="tracker-col">
+                    <section class="tracker-card">
+                        <h2>1. Мои параметры и цель</h2>
+                        <form id="profile-form" class="tracker-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="prof-gender">Пол</label>
+                                    <select id="prof-gender">
+                                        <option value="female">Женский</option>
+                                        <option value="male">Мужской</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="prof-age">Возраст (лет)</label>
+                                    <input type="number" id="prof-age" min="14" max="100" required placeholder="32">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="prof-height">Рост (см)</label>
+                                    <input type="number" id="prof-height" min="120" max="230" required placeholder="168">
+                                </div>
+                                <div class="form-group">
+                                    <label for="prof-weight">Текущий вес (кг)</label>
+                                    <input type="number" step="0.1" id="prof-weight" min="35" max="250" required placeholder="62">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="prof-activity">Уровень активности</label>
+                                <select id="prof-activity">
+                                    <option value="sedentary">Сидячий образ жизни</option>
+                                    <option value="light" selected>Легкая активность (йога 1–3 раза/нед)</option>
+                                    <option value="moderate">Умеренная (практика 3–5 раз/нед)</option>
+                                    <option value="active">Высокая (ежедневная интенсивная практика)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="prof-goal">Главная цель</label>
+                                <select id="prof-goal">
+                                    <option value="lose_weight">Снижение веса (мягкий дефицит)</option>
+                                    <option value="maintain" selected>Поддержание веса и баланс</option>
+                                    <option value="gain_weight">Набор мышечной массы</option>
+                                    <option value="stress_relief">Снятие стресса и восстановление</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Особенности и ограничения (исключим неподходящие асаны)</label>
+                                <div class="checkbox-group">
+                                    <label><input type="checkbox" value="knees" class="limit-cb"> Колени</label>
+                                    <label><input type="checkbox" value="back_pain" class="limit-cb"> Поясница / спина</label>
+                                    <label><input type="checkbox" value="wrist_pain" class="limit-cb"> Запястья</label>
+                                    <label><input type="checkbox" value="high_pressure" class="limit-cb"> Давление</label>
+                                    <label><input type="checkbox" value="pregnancy" class="limit-cb"> Беременность</label>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="book-btn btn-free">Сохранить и рассчитать норму</button>
+                            <p id="profile-message" class="status-msg"></p>
+                        </form>
+                    </section>
+
+                    <section class="tracker-card">
+                        <h2>2. Добавить запись за день</h2>
+                        <form id="log-form" class="tracker-form">
+                            <div class="form-group">
+                                <label for="log-date">Дата</label>
+                                <input type="date" id="log-date" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="log-meal">Блюдо / прием пищи</label>
+                                    <input type="text" id="log-meal" placeholder="Например, Овсяная каша">
+                                </div>
+                                <div class="form-group">
+                                    <label for="log-calories">Калории (ккал)</label>
+                                    <input type="number" id="log-calories" min="0" placeholder="380">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="log-asana">Выполненная асана</label>
+                                    <input type="text" id="log-asana" placeholder="Например, Тадасана">
+                                </div>
+                                <div class="form-group">
+                                    <label for="log-weight">Вес утром (кг, опц.)</label>
+                                    <input type="number" step="0.1" id="log-weight" placeholder="61.8">
+                                </div>
+                            </div>
+                            <button type="submit" class="book-btn btn-pro">Записать в дневник</button>
+                            <p id="log-message" class="status-msg"></p>
+                        </form>
+                    </section>
+
+                                    </div>
+
+                <!-- ПРАВАЯ КОЛОНКА: РЕКОМЕНДАЦИИ И ИСТОРИЯ -->
+                <div class="tracker-col">
+                    <section class="tracker-card">
+                        <div class="card-header-flex">
+                            <h2>Что приготовить на остаток калорий</h2>
+                            <select id="meal-filter" class="mini-select">
+                                <option value="">Любой прием</option>
+                                <option value="breakfast">Завтрак</option>
+                                <option value="lunch">Обед</option>
+                                <option value="dinner">Ужин</option>
+                            </select>
+                        </div>
+                        <div id="recommended-meals-list" class="rec-list">
+                            <p class="muted-text">Заполните параметры тела, чтобы получить подборку блюд из меню на 30 дней.</p>
+                        </div>
+                    </section>
+
+                    <section class="tracker-card">
+                        <h2>Рекомендуемые асаны под вашу цель</h2>
+                        <div id="recommended-asanas-list" class="rec-list">
+                            <p class="muted-text">Подберем безопасные асаны с учетом ваших особенностей.</p>
+                        </div>
+                    </section>
+
+                    <section class="tracker-card">
+                        <h2>История предыдущих дней</h2>
+                        <div id="history-list" class="history-list">
+                            <p class="muted-text">Записей пока нет.</p>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer id="global-footer"></footer>
+    <script src="footer.js"></script>
+    <script src="script.js"></script>
+    <script src="tracker.js"></script>
+</body>
+</html>
