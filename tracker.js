@@ -18,12 +18,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
-function getHeaders() {
+function getHeaders(withJson = false) {
     const token = localStorage.getItem('yf_token');
-    return {
-        'Content-Type': 'application/json',
+    const headers = {
         'Authorization': `Bearer ${token}`
     };
+    if (withJson) {
+        headers['Content-Type'] = 'application/json';
+    }
+    return headers;
 }
 
 function initAuthTabs() {
@@ -109,12 +112,13 @@ function initForms() {
             limitations: selectedLimits.join(',')
         };
 
-        try {
+            try {
             const res = await fetch(`${API_BASE_URL}/profile`, {
                 method: 'PUT',
-                headers: getHeaders(),
+                headers: getHeaders(true),
                 body: JSON.stringify(payload)
             });
+
             const data = await res.json();
             if (!res.ok) throw new Error(data.error || 'Ошибка обновления профиля');
 
@@ -144,7 +148,7 @@ function initForms() {
         try {
             const res = await fetch(`${API_BASE_URL}/tracker/log`, {
                 method: 'POST',
-                headers: getHeaders(),
+                headers: getHeaders(true),
                 body: JSON.stringify(payload)
             });
             const data = await res.json();
@@ -296,7 +300,7 @@ async function loadHistory() {
 window.quickLogMeal = async (title, calories) => {
     await fetch(`${API_BASE_URL}/tracker/log`, {
         method: 'POST',
-        headers: getHeaders(),
+        headers: getHeaders(true),
         body: JSON.stringify({ meal_title: title, calories: calories })
     });
     await loadRecommendations();
@@ -307,7 +311,7 @@ window.quickLogMeal = async (title, calories) => {
 window.quickLogAsana = async (title) => {
     await fetch(`${API_BASE_URL}/tracker/log`, {
         method: 'POST',
-        headers: getHeaders(),
+        headers: getHeaders(true),
         body: JSON.stringify({ asana_title: title, calories: 0 })
     });
     await loadHistory();
